@@ -35,25 +35,24 @@ export default async function sendResults(client: Client, pack: Submission, dela
 
 	// handle synchronously to preserve submission order (important when processing multiple identical textures)
 	for (const message of messagesUpvoted) {
+		const percentage = getPercentage(message.upvotes, message.downvotes);
 		await sendMessage(message, channelOut, {
 			color: settings.colors.green,
 			emoji: `<:upvote:${settings.emojis.upvote}>`,
 			components: [submissionButtons],
-			originalStatus: strings.submission.status.original_approved,
-			resultStatus: `${strings.submission.status.results_approved} ${getPercentage(message.upvotes, message.downvotes)}`,
+			originalStatus: `${strings.submission.status.original_approved} ${percentage}`,
+			resultStatus: `${strings.submission.status.results_approved} ${percentage}`,
 		});
 	}
 
 	// group denied submissions at bottom of channel (more important for contributors to see)
 	for (const message of messagesDownvoted) {
+		const percentage = getPercentage(message.upvotes, message.downvotes);
 		await sendMessage(message, channelOut, {
 			color: settings.colors.red,
 			emoji: `<:downvote:${settings.emojis.downvote}>`,
-			originalStatus: strings.submission.status.original_denied,
-			resultStatus: `${strings.submission.status.results_denied} ${getPercentage(
-				message.upvotes,
-				message.downvotes,
-			)}`,
+			originalStatus: `${strings.submission.status.original_denied} ${percentage}`,
+			resultStatus: `${strings.submission.status.results_denied} ${percentage}`,
 		});
 	}
 }

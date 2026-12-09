@@ -162,7 +162,7 @@
 			"original_approved": "Passed voting!",
 			"original_denied": "Not enough upvotes!",
 			"results_approved": "Will be added in a future version!",
-			"results_denied": "Failed community vote and will not be added.",
+			"results_denied": "Failed voting and will not be added.",
 			"instapassed": "Instapassed by %USER%",
 			"invalidated": "Invalidated by %USER%",
 			"upvote_percentage": "(%d% upvoted)",
