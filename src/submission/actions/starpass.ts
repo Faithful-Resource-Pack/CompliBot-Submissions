@@ -67,7 +67,11 @@ export default async function starpass(
 
 	const author = message instanceof Message ? message.author : message.user;
 	const notificationEmbed = new EmbedBuilder()
-		.setAuthor({ name: author.username, iconURL: author.displayAvatarURL() })
+		.setAuthor({
+			name: author.username,
+			iconURL: author.displayAvatarURL(),
+			url: `https://discord.com/users/${author.id}`,
+		})
 		.setTitle(
 			strings.submission.starpass.finished_title[style].replace(
 				"%COUNT%",

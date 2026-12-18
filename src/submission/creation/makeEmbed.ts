@@ -71,7 +71,7 @@ export default async function makeEmbed(
 		.setAuthor({
 			name: author.username,
 			iconURL: author.displayAvatarURL(),
-			url: `https://faithfulpack.net/user/${author.id}`,
+			url: `https://discord.com/users/${author.id}`,
 		})
 		.setTitle(`[#${texture.id}] ${texture.name}`)
 		.setURL(
